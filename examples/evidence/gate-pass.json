@@ -1,0 +1,48 @@
+{
+  "report_version": "v1",
+  "product": "TrustPlane Agentic Operations",
+  "scenario": "deployment proof gate pass",
+  "generated_at": "2026-06-12T00:00:00.000Z",
+  "gate": {
+    "pass": true,
+    "mode": "strict",
+    "expected_policy": "production_deployment_approval_required",
+    "action_type": "production_deployment",
+    "environment": "production",
+    "deployment_status": "allowed"
+  },
+  "checks": [
+    {
+      "name": "proof-present",
+      "pass": true,
+      "detail": "Signed approval proof was provided."
+    },
+    {
+      "name": "signature-valid",
+      "pass": true,
+      "detail": "Approval proof signature verified."
+    },
+    {
+      "name": "expected-policy",
+      "pass": true,
+      "detail": "Proof policy matched the expected deployment policy."
+    },
+    {
+      "name": "expiry",
+      "pass": true,
+      "detail": "Approval proof was inside the allowed execution window."
+    },
+    {
+      "name": "replay",
+      "pass": true,
+      "detail": "Approval proof had not previously been used."
+    }
+  ],
+  "evidence": {
+    "approval_id": "approval_demo_001",
+    "decision_id": "decision_demo_001",
+    "payload_sha256": "a59cf9d8a1b7c2d4619d6b96c5c6f91d5e417a45e3f6e82d6945cb9c3e39c7e2",
+    "evidence_sha256": "fb7f0a6baf7ce1d8087f8d548e2d8709f3f0fcdd7f0d6a7d8faac3f92fe07b4b",
+    "recorded_at": "2026-06-12T00:00:00.000Z"
+  }
+}

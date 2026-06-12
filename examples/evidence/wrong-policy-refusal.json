@@ -1,0 +1,37 @@
+{
+  "report_version": "v1",
+  "product": "TrustPlane Agentic Operations",
+  "scenario": "wrong-policy deployment refusal",
+  "generated_at": "2026-06-12T00:00:00.000Z",
+  "gate": {
+    "pass": false,
+    "mode": "strict",
+    "expected_policy": "production_deployment_approval_required",
+    "actual_policy": "staging_deployment_approval",
+    "action_type": "production_deployment",
+    "environment": "production",
+    "deployment_status": "blocked"
+  },
+  "checks": [
+    {
+      "name": "signature-valid",
+      "pass": true,
+      "detail": "Approval proof signature verified."
+    },
+    {
+      "name": "expected-policy",
+      "pass": false,
+      "detail": "Proof was valid, but it was not valid for the expected production deployment policy."
+    }
+  ],
+  "refusal": {
+    "reason": "wrong_policy",
+    "human_summary": "Deployment blocked because the approval proof was not bound to the required policy."
+  },
+  "audit": {
+    "event_written": true,
+    "event_type": "execution_refused",
+    "wrong_policy_indicator": true,
+    "recorded_at": "2026-06-12T00:00:00.000Z"
+  }
+}

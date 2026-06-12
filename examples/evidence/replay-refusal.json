@@ -1,0 +1,36 @@
+{
+  "report_version": "v1",
+  "product": "TrustPlane Agentic Operations",
+  "scenario": "deployment replay refusal",
+  "generated_at": "2026-06-12T00:00:00.000Z",
+  "gate": {
+    "pass": false,
+    "mode": "strict",
+    "expected_policy": "production_deployment_approval_required",
+    "action_type": "production_deployment",
+    "environment": "production",
+    "deployment_status": "blocked"
+  },
+  "checks": [
+    {
+      "name": "signature-valid",
+      "pass": true,
+      "detail": "Approval proof signature verified."
+    },
+    {
+      "name": "replay",
+      "pass": false,
+      "detail": "Approval proof was already consumed by a previous execution attempt."
+    }
+  ],
+  "refusal": {
+    "reason": "approval_replayed",
+    "human_summary": "Deployment blocked because the approval proof had already been used."
+  },
+  "audit": {
+    "event_written": true,
+    "event_type": "execution_refused",
+    "replay_indicator": true,
+    "recorded_at": "2026-06-12T00:00:00.000Z"
+  }
+}

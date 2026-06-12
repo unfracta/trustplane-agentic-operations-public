@@ -1,0 +1,30 @@
+{
+  "report_version": "v1",
+  "product": "TrustPlane Agentic Operations",
+  "scenario": "deployment proof gate refusal",
+  "generated_at": "2026-06-12T00:00:00.000Z",
+  "gate": {
+    "pass": false,
+    "mode": "strict",
+    "expected_policy": "production_deployment_approval_required",
+    "action_type": "production_deployment",
+    "environment": "production",
+    "deployment_status": "blocked"
+  },
+  "checks": [
+    {
+      "name": "proof-present",
+      "pass": false,
+      "detail": "No signed approval proof was provided."
+    }
+  ],
+  "refusal": {
+    "reason": "missing_approval_proof",
+    "human_summary": "Deployment blocked because no valid TrustPlane approval proof was attached."
+  },
+  "audit": {
+    "event_written": true,
+    "event_type": "execution_refused",
+    "recorded_at": "2026-06-12T00:00:00.000Z"
+  }
+}
